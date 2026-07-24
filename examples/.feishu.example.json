@@ -1,0 +1,12 @@
+{
+  "mode": "single-doc-prepend-daily-merge",
+  "layout": "每个日期一个区块，最新在最上，跨日期用 --- 分隔线，同一天多次 /learn 合并进当天区块",
+  "doc": "YOUR_DOCX_DOCUMENT_ID",
+  "doc_node_token": "YOUR_WIKI_NODE_TOKEN",
+  "doc_url": "https://your-domain.feishu.cn/wiki/YOUR_WIKI_NODE_TOKEN",
+  "page_id": "YOUR_DOCX_DOCUMENT_ID",
+  "space_id": "YOUR_SPACE_ID",
+  "title": "Your Learning Hub Doc Title",
+  "note": "当天首次: block_insert_after page_id, content=digest+末尾---; 当天再次: block_insert_after 当天h1, content=新增(无标题/无分隔线)。",
+  "synced": {}
+}
