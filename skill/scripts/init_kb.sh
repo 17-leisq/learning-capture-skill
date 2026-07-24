@@ -3,7 +3,7 @@
 # 用法:
 #   bash skill/scripts/init_kb.sh [KB_DIR] [REPO_ROOT]
 #   KB_DIR 默认 ~/learning-kb
-#   REPO_ROOT 默认本脚本所在仓库根目录
+#   REPO_ROOT 默认本脚本所在项目根目录
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -58,4 +58,4 @@ fi
 
 echo "KB ready: $KB_DIR"
 echo "Next: edit $KB_DIR/.feishu.json if you want Feishu mirroring"
-echo "Then: ln -s \"$REPO_ROOT/skill\" ~/.cursor/skills/learning-capture"
+echo "Then: register $REPO_ROOT/skill as 'learning-capture' in your Agent's skills directory"

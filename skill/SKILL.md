@@ -31,7 +31,7 @@ description: >-
 若 `~/learning-kb/` 不存在，先运行：
 
 ```bash
-bash <repo>/skill/scripts/init_kb.sh
+bash <skill-dir>/scripts/init_kb.sh
 ```
 
 ## 通用原则
@@ -41,7 +41,7 @@ bash <repo>/skill/scripts/init_kb.sh
 - 所有生成结构严格参照 [templates.md](templates.md)。
 - 编辑带 `<!-- xxx-start/end -->` 标记的文件时，只改标记区块内内容，保留标记。
 - 本地永远是真源；飞书/Notion 仅镜像，失败不阻塞本地流程。
-- **不要把个人飞书 token / URL / 笔记内容写进本仓库**；只读写用户本地的 `~/learning-kb/`。
+- 运行时数据与 Skill 包必须解耦；飞书配置、知识库内容和个人笔记只写入用户配置的知识库目录。
 
 ## Note 规则（重要）
 
@@ -61,8 +61,9 @@ bash <repo>/skill/scripts/init_kb.sh
 
 1. **建批次 + 归档**：运行
    ```bash
-   bash ~/.cursor/skills/learning-capture/scripts/new_batch.sh
+   bash <skill-dir>/scripts/new_batch.sh
    ```
+   `<skill-dir>` 指当前 `SKILL.md` 所在目录；不要假设特定 Agent 的安装路径。
    脚本会先请求下载 `iCloud 云盘/LearningInbox` 的云端占位文件，再归档。解析输出拿到 `BATCH_DIR` / `RAW_DIR` / 图片清单 / notes 路径 / digest 是否已存在（存在则追加）。
    若用户是直接在对话里贴的图片/链接，也一并纳入本批次。
 
@@ -111,7 +112,7 @@ bash <repo>/skill/scripts/init_kb.sh
 LARKSUITE_CLI_NO_UPDATE_NOTIFIER=1 LARKSUITE_CLI_NO_SKILLS_NOTIFIER=1
 ```
 
-配置文件 `~/learning-kb/.feishu.json`（**不要提交到本仓库**）记录：`doc` / `page_id` / `doc_url` / `space_id` / `synced.<DATE>`。模板见仓库 `examples/.feishu.example.json`。
+配置文件 `~/learning-kb/.feishu.json` 记录：`doc` / `page_id` / `doc_url` / `space_id` / `synced.<DATE>`。它属于部署环境的运行时状态，模板见项目 `examples/.feishu.example.json`。
 
 ### 前置
 - `lark-cli auth status --json --verify`（`identities.user.available` 为 true 即可）。
@@ -140,7 +141,7 @@ LARKSUITE_CLI_NO_UPDATE_NOTIFIER=1 LARKSUITE_CLI_NO_SKILLS_NOTIFIER=1
 
 ## Notion 镜像（备选）
 
-仅当飞书不可用、或用户明确要 Notion 时执行。使用 Notion MCP。首次定位/新建「Learning Log」database 与「个人学习库」hub，id 记到 `~/learning-kb/.notion.json`（同样不进本仓库）。
+仅当飞书不可用、或用户明确要 Notion 时执行。使用 Notion MCP。首次定位/新建「Learning Log」database 与「个人学习库」hub，id 记到 `~/learning-kb/.notion.json`，作为部署环境的运行时状态。
 
 ---
 
